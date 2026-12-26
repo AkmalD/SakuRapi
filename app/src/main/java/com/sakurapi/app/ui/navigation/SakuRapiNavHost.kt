@@ -25,6 +25,7 @@ import com.sakurapi.app.ui.components.ContextualTopBar
 import com.sakurapi.app.ui.components.EmptyStateCard
 import com.sakurapi.app.ui.components.SakuRapiBottomBar
 import com.sakurapi.app.ui.components.SakuRapiTopBar
+import com.sakurapi.app.ui.screens.beranda.BerandaRoute
 import com.sakurapi.app.ui.theme.SakuRapiMotion
 import com.sakurapi.app.ui.theme.SakuRapiThemeTokens
 import com.sakurapi.app.util.DateFormatter
@@ -76,41 +77,17 @@ fun SakuRapiNavHost(
         },
     ) {
         composable(route = Screen.Beranda.route) {
-            Scaffold(
-                containerColor = MaterialTheme.colorScheme.surface,
-                topBar = {
-                    SakuRapiTopBar(
-                        title = "SakuRapi",
-                        subtitle = DateFormatter.formatFullMonthYear(YearMonth.now()),
-                        iconRes = R.drawable.ic_savings,
-                        isDarkMode = isDarkMode,
-                        onToggleTheme = onToggleTheme,
-                    )
+            BerandaRoute(
+                isDarkMode = isDarkMode,
+                onToggleTheme = onToggleTheme,
+                onNavigateToTab = navigateToTab,
+                onNavigateToCatat = { txId ->
+                    navController.navigate(Screen.CatatTransaksi.createRoute(txId))
                 },
-                bottomBar = {
-                    SakuRapiBottomBar(
-                        currentTab = BottomNavTab.BERANDA,
-                        onSelectTab = navigateToTab,
-                        onCatatClick = {
-                            navController.navigate(Screen.CatatTransaksi.createRoute())
-                        },
-                    )
+                onNavigateToLaporan = {
+                    navigateToTab(BottomNavTab.LAPORAN)
                 },
-            ) { innerPadding ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                        .padding(SakuRapiThemeTokens.spacing.pageMargin),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    EmptyStateCard(
-                        title = "Beranda SakuRapi",
-                        subtitle = "Design system & navigasi siap. Konten Beranda akan dihubungkan pada Fase 5.",
-                        iconRes = R.drawable.ic_savings,
-                    )
-                }
-            }
+            )
         }
 
         composable(
