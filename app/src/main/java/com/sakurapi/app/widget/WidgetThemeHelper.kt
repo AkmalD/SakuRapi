@@ -68,8 +68,8 @@ object WidgetThemeHelper {
         if (isDarkMode) DarkPalette else LightPalette
 
     fun resolveSizeBucket(minHeightDp: Int): WidgetSizeBucket = when {
-        minHeightDp < 145 -> WidgetSizeBucket.SMALL
-        minHeightDp < 235 -> WidgetSizeBucket.MEDIUM
+        minHeightDp < 130 -> WidgetSizeBucket.SMALL
+        minHeightDp < 210 -> WidgetSizeBucket.MEDIUM
         else -> WidgetSizeBucket.LARGE
     }
 

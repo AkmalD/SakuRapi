@@ -7,11 +7,11 @@ class WidgetThemeHelperTest {
 
     @Test
     fun resolveSizeBucket_mapsHeightsToSmallMediumLarge() {
-        assertEquals(WidgetSizeBucket.SMALL, WidgetThemeHelper.resolveSizeBucket(90))
-        assertEquals(WidgetSizeBucket.SMALL, WidgetThemeHelper.resolveSizeBucket(144))
-        assertEquals(WidgetSizeBucket.MEDIUM, WidgetThemeHelper.resolveSizeBucket(145))
-        assertEquals(WidgetSizeBucket.MEDIUM, WidgetThemeHelper.resolveSizeBucket(234))
-        assertEquals(WidgetSizeBucket.LARGE, WidgetThemeHelper.resolveSizeBucket(235))
+        assertEquals(WidgetSizeBucket.SMALL, WidgetThemeHelper.resolveSizeBucket(40))
+        assertEquals(WidgetSizeBucket.SMALL, WidgetThemeHelper.resolveSizeBucket(129))
+        assertEquals(WidgetSizeBucket.MEDIUM, WidgetThemeHelper.resolveSizeBucket(130))
+        assertEquals(WidgetSizeBucket.MEDIUM, WidgetThemeHelper.resolveSizeBucket(209))
+        assertEquals(WidgetSizeBucket.LARGE, WidgetThemeHelper.resolveSizeBucket(210))
         assertEquals(WidgetSizeBucket.LARGE, WidgetThemeHelper.resolveSizeBucket(320))
     }
 

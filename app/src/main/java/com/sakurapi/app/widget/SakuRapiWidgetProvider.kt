@@ -181,9 +181,9 @@ class SakuRapiWidgetProvider : AppWidgetProvider() {
                 val largeViews = buildRemoteViews(context, WidgetSizeBucket.LARGE, data)
                 val responsiveViews = RemoteViews(
                     mapOf(
-                        SizeF(180f, 95f) to smallViews,
-                        SizeF(220f, 150f) to mediumViews,
-                        SizeF(220f, 240f) to largeViews,
+                        SizeF(110f, 40f) to smallViews,
+                        SizeF(180f, 130f) to mediumViews,
+                        SizeF(200f, 210f) to largeViews,
                     )
                 )
                 appWidgetManager.updateAppWidget(appWidgetId, responsiveViews)
