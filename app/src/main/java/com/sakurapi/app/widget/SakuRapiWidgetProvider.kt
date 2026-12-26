@@ -234,10 +234,8 @@ class SakuRapiWidgetProvider : AppWidgetProvider() {
                 views.setInt(slot.bgId, "setImageAlpha", innerAlpha)
                 views.setInt(slot.strokeId, "setColorFilter", if (isSelected) p.primary else p.outlineVariant)
                 views.setInt(slot.strokeId, "setImageAlpha", 255)
-                if (bucket != WidgetSizeBucket.SMALL) {
-                    views.setImageViewResource(slot.iconId, resolveWidgetCategoryIcon(cat.iconKey))
-                    views.setInt(slot.iconId, "setColorFilter", if (isSelected) p.onPrimarySoft else p.onSurfaceVariant)
-                }
+                views.setImageViewResource(slot.iconId, resolveWidgetCategoryIcon(cat.iconKey))
+                views.setInt(slot.iconId, "setColorFilter", if (isSelected) p.onPrimarySoft else p.onSurfaceVariant)
                 views.setOnClickPendingIntent(
                     slot.containerId,
                     selectCategoryPendingIntent(context, cat.id, idx),
@@ -250,7 +248,7 @@ class SakuRapiWidgetProvider : AppWidgetProvider() {
         views.setInt(R.id.widget_note_bg, "setImageAlpha", innerAlpha)
         views.setInt(R.id.widget_note_stroke, "setColorFilter", p.outlineVariant)
         val notePlaceholder = when (bucket) {
-            WidgetSizeBucket.SMALL -> "Keterangan (mis. Kopi)"
+            WidgetSizeBucket.SMALL -> "Keterangan"
             WidgetSizeBucket.MEDIUM -> "Keterangan"
             WidgetSizeBucket.LARGE -> "Keterangan (mis. Makan siang)"
         }
@@ -282,7 +280,7 @@ class SakuRapiWidgetProvider : AppWidgetProvider() {
         // Save button
         val saveBgColor = if (data.showSavedFeedback) p.success else p.primary
         val saveLabel = when {
-            data.showSavedFeedback && bucket == WidgetSizeBucket.MEDIUM -> "Oke ✓"
+            data.showSavedFeedback && bucket != WidgetSizeBucket.LARGE -> "Oke ✓"
             data.showSavedFeedback -> "Tersimpan"
             else -> "Simpan"
         }

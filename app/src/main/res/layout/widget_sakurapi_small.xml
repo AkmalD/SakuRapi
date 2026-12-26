@@ -19,24 +19,27 @@
         android:scaleType="fitXY"
         android:src="@drawable/widget_shape_card_stroke" />
 
+    <!-- 2 Baris Ringkas: Baris 1 (3 Kategori) + Baris 2 (Keterangan | Rp | Simpan) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_vertical"
         android:orientation="vertical"
-        android:padding="10dp">
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="8dp">
 
-        <!-- 1. Pilih Kategori (3 kolom teks ringkas) -->
+        <!-- Baris 1: 3 Kategori -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="26dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:orientation="horizontal">
 
             <FrameLayout
                 android:id="@+id/widget_cat_0"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginEnd="4dp"
+                android:layout_marginEnd="3dp"
                 android:layout_weight="1">
 
                 <ImageView
@@ -55,17 +58,31 @@
                     android:scaleType="fitXY"
                     android:src="@drawable/widget_shape_field_stroke" />
 
-                <TextView
-                    android:id="@+id/widget_cat_0_label"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:ellipsize="end"
                     android:gravity="center"
-                    android:maxLines="1"
-                    android:paddingHorizontal="4dp"
-                    android:text="F&amp;B"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="4dp">
+
+                    <ImageView
+                        android:id="@+id/widget_cat_0_icon"
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:layout_marginEnd="3dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_restaurant" />
+
+                    <TextView
+                        android:id="@+id/widget_cat_0_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="F&amp;B"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </FrameLayout>
 
             <FrameLayout
@@ -91,24 +108,38 @@
                     android:scaleType="fitXY"
                     android:src="@drawable/widget_shape_field_stroke" />
 
-                <TextView
-                    android:id="@+id/widget_cat_1_label"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:ellipsize="end"
                     android:gravity="center"
-                    android:maxLines="1"
-                    android:paddingHorizontal="4dp"
-                    android:text="Shopping"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="4dp">
+
+                    <ImageView
+                        android:id="@+id/widget_cat_1_icon"
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:layout_marginEnd="3dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_shopping_bag" />
+
+                    <TextView
+                        android:id="@+id/widget_cat_1_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Shopping"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/widget_cat_2"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="4dp"
+                android:layout_marginStart="3dp"
                 android:layout_weight="1">
 
                 <ImageView
@@ -127,69 +158,84 @@
                     android:scaleType="fitXY"
                     android:src="@drawable/widget_shape_field_stroke" />
 
-                <TextView
-                    android:id="@+id/widget_cat_2_label"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:ellipsize="end"
                     android:gravity="center"
-                    android:maxLines="1"
-                    android:paddingHorizontal="4dp"
-                    android:text="Healthy"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="4dp">
+
+                    <ImageView
+                        android:id="@+id/widget_cat_2_icon"
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:layout_marginEnd="3dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_favorite" />
+
+                    <TextView
+                        android:id="@+id/widget_cat_2_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Healthy"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </FrameLayout>
         </LinearLayout>
 
-        <!-- 2. Catat Keterangan -->
-        <FrameLayout
-            android:id="@+id/widget_note_box"
-            android:layout_width="match_parent"
-            android:layout_height="28dp"
-            android:layout_marginTop="6dp">
-
-            <ImageView
-                android:id="@+id/widget_note_bg"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:importantForAccessibility="no"
-                android:scaleType="fitXY"
-                android:src="@drawable/widget_shape_field_fill" />
-
-            <ImageView
-                android:id="@+id/widget_note_stroke"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:importantForAccessibility="no"
-                android:scaleType="fitXY"
-                android:src="@drawable/widget_shape_field_stroke" />
-
-            <TextView
-                android:id="@+id/widget_note_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:ellipsize="end"
-                android:gravity="center_vertical"
-                android:maxLines="1"
-                android:paddingHorizontal="10dp"
-                android:text="Keterangan (mis. Kopi)"
-                android:textSize="12sp" />
-        </FrameLayout>
-
-        <!-- 3. Nominal & 4. Simpan -->
+        <!-- Baris 2: Keterangan + Nominal + Simpan (sejajar 1 baris) -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="30dp"
+            android:layout_height="0dp"
             android:layout_marginTop="6dp"
+            android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/widget_note_box"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="5">
+
+                <ImageView
+                    android:id="@+id/widget_note_bg"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/widget_shape_field_fill" />
+
+                <ImageView
+                    android:id="@+id/widget_note_stroke"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/widget_shape_field_stroke" />
+
+                <TextView
+                    android:id="@+id/widget_note_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:text="Keterangan"
+                    android:textSize="11sp" />
+            </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/widget_amount_box"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1">
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="4">
 
                 <ImageView
                     android:id="@+id/widget_amount_bg"
@@ -212,16 +258,16 @@
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="10dp">
+                    android:paddingHorizontal="6dp">
 
                     <TextView
                         android:id="@+id/widget_amount_prefix"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="4dp"
+                        android:layout_marginEnd="3dp"
                         android:fontFamily="monospace"
                         android:text="Rp"
-                        android:textSize="12sp" />
+                        android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/widget_amount_text"
@@ -232,15 +278,17 @@
                         android:fontFamily="monospace"
                         android:maxLines="1"
                         android:text="0"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </FrameLayout>
 
             <FrameLayout
                 android:id="@+id/widget_save_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent">
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="3">
 
                 <ImageView
                     android:id="@+id/widget_save_bg"
@@ -252,12 +300,14 @@
 
                 <TextView
                     android:id="@+id/widget_save_text"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:ellipsize="end"
                     android:gravity="center"
-                    android:paddingHorizontal="14dp"
+                    android:maxLines="1"
+                    android:paddingHorizontal="6dp"
                     android:text="Simpan"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
