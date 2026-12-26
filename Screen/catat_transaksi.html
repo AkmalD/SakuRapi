@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catat Transaksi — SakuRapi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B52',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3B775E',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EBF2EE',
+        'on-primary-soft': '#214D3B',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'tertiary': '#793339',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#591B21',
+        'success': '#2F6B52',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF2EE',
+        'on-success-container': '#214D3B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7FAF5',
+        'on-background': '#181D19',
+        'surface': '#F7FAF5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5EF',
+        'surface-container': '#EBEFE9',
+        'surface-container-high': '#E6E9E4',
+        'on-surface': '#181D19',
+        'on-surface-variant': '#3F4942',
+        'outline': '#6F7A72',
+        'outline-variant': '#DBE5DC',
+        'dark-primary': '#84B59A',
+        'dark-on-primary': '#0B2418',
+        'dark-primary-container': '#1C3D2D',
+        'dark-on-primary-container': '#DDE8E0',
+        'dark-primary-soft': '#1A2B22',
+        'dark-on-primary-soft': '#9CC4AE',
+        'dark-secondary': '#FFB77C',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#4A2B12',
+        'dark-on-secondary-container': '#FFDCC2',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#591B21',
+        'dark-tertiary-container': '#4D2227',
+        'dark-on-tertiary-container': '#FFD9DB',
+        'dark-success': '#84B59A',
+        'dark-on-success': '#0B2418',
+        'dark-success-container': '#1A2B22',
+        'dark-on-success-container': '#9CC4AE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1919',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111613',
+        'dark-on-background': '#E3E8E3',
+        'dark-surface': '#111613',
+        'dark-surface-container-lowest': '#181E1A',
+        'dark-surface-container-low': '#1F2621',
+        'dark-surface-container': '#262E28',
+        'dark-surface-container-high': '#2F3831',
+        'dark-on-surface': '#E3E8E3',
+        'dark-on-surface-variant': '#B9C4BB',
+        'dark-outline': '#848F86',
+        'dark-outline-variant': '#2E3730',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Task Flow Shell -->
+  <div class="w-full max-w-md mx-auto min-h-[884px] flex flex-col bg-surface dark:bg-dark-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <a href="../beranda/Beranda.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-headline text-title-md text-on-surface dark:text-dark-on-surface">Catat Transaksi</h1>
+
+      <button id="theme-toggle-btn" type="button" aria-label="Ubah mode gelap atau terang" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low shrink-0">
+        <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-section">
+
+      <!-- Segmented Switch: Pengeluaran / Pemasukan -->
+      <div role="tablist" aria-label="Jenis transaksi" class="grid grid-cols-2 gap-gutter-xs rounded-full bg-surface-container dark:bg-dark-surface-container p-gutter-xs border border-outline-variant dark:border-dark-outline-variant">
+        <button type="button" role="tab" aria-selected="true" id="tab-expense" class="rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          Pengeluaran
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-income" class="rounded-full bg-transparent text-on-surface-variant dark:text-dark-on-surface-variant py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface dark:hover:text-dark-on-surface">
+          Pemasukan
+        </button>
+      </div>
+
+      <!-- Nominal Input -->
+      <section aria-label="Nominal transaksi" class="rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Nominal transaksi</span>
+          <div class="relative flex items-center">
+            <span class="absolute left-gutter-lg font-mono text-mono-lg text-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">Rp</span>
+            <input id="amount-input" type="text" inputmode="numeric" value="45.000" placeholder="0" class="w-full rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant pl-12 pr-gutter-lg py-gutter-md font-mono text-display-lg-mobile text-on-surface dark:text-dark-on-surface tabular-nums focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+          </div>
+        </label>
+
+        <!-- Quick Amount Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-quick-amount="25.000" class="quick-amount rounded-full bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface dark:text-dark-on-surface tabular-nums hover:bg-primary-soft dark:hover:bg-dark-primary-soft">+25rb</button>
+          <button type="button" data-quick-amount="50.000" class="quick-amount rounded-full bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface dark:text-dark-on-surface tabular-nums hover:bg-primary-soft dark:hover:bg-dark-primary-soft">+50rb</button>
+          <button type="button" data-quick-amount="100.000" class="quick-amount rounded-full bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface dark:text-dark-on-surface tabular-nums hover:bg-primary-soft dark:hover:bg-dark-primary-soft">+100rb</button>
+          <button type="button" data-quick-amount="12.500.000" class="quick-amount rounded-full bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface dark:text-dark-on-surface tabular-nums hover:bg-primary-soft dark:hover:bg-dark-primary-soft">+250rb</button>
+        </div>
+      </section>
+
+      <!-- Kategori Pengeluaran -->
+      <section id="expense-categories-section" aria-label="Pilih kategori pengeluaran" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface dark:text-dark-on-surface">Kategori pengeluaran</h2>
+        </div>
+
+        <div id="category-chips" class="grid grid-cols-4 gap-gutter-sm items-stretch">
+          <button type="button" data-cat="F&amp;B" class="cat-chip flex flex-col items-center justify-center gap-gutter-xs rounded-lg bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary p-gutter-sm py-gutter-md font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+            <span>F&amp;B</span>
+          </button>
+
+          <button type="button" data-cat="Shopping" class="cat-chip flex flex-col items-center justify-center gap-gutter-xs rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-sm py-gutter-md font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-title-md text-primary dark:text-dark-primary" aria-hidden="true">shopping_bag</span>
+            <span>Shopping</span>
+          </button>
+
+          <button type="button" data-cat="Healthy" class="cat-chip flex flex-col items-center justify-center gap-gutter-xs rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-sm py-gutter-md font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-title-md text-tertiary dark:text-dark-tertiary" aria-hidden="true">favorite</span>
+            <span>Healthy</span>
+          </button>
+
+          <button type="button" id="toggle-add-cat" class="flex flex-col items-center justify-center gap-gutter-xs rounded-lg bg-primary-soft dark:bg-dark-primary-soft text-on-primary-soft dark:text-dark-on-primary-soft border border-outline-variant dark:border-dark-outline-variant p-gutter-sm py-gutter-md font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Baru</span>
+          </button>
+        </div>
+
+        <!-- Inline Add New Category Drawer -->
+        <div id="add-cat-box" hidden class="rounded-lg bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface dark:text-dark-on-surface">Nama kategori baru</span>
+            <div class="flex items-center gap-gutter-sm">
+              <input id="new-cat-input" type="text" placeholder="Contoh: Transportasi, Tagihan" class="flex-1 rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface dark:text-dark-on-surface focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+              <button type="button" id="save-new-cat" class="rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg shrink-0">
+                Simpan
+              </button>
+            </div>
+          </label>
+          <p class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Kategori baru akan tersimpan untuk pencatatan berikutnya.</p>
+        </div>
+      </section>
+
+      <!-- Sumber Pemasukan (when Pemasukan tab is active) -->
+      <section id="income-source-section" hidden aria-label="Sumber pemasukan" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-on-surface dark:text-dark-on-surface">Sumber pemasukan</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <button type="button" data-income-source="Gaji Bulanan" aria-pressed="true" class="income-source-btn rounded-lg bg-primary-soft dark:bg-dark-primary-soft border border-primary dark:border-dark-primary p-gutter-md flex flex-col justify-between gap-gutter-sm text-left transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-9 h-9 rounded-full bg-success-container dark:bg-dark-success-container text-on-success-container dark:text-dark-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+              </div>
+              <span class="income-check material-symbols-outlined text-primary dark:text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </div>
+            <div>
+              <p class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Gaji Bulanan</p>
+              <p class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Pemasukan utama</p>
+            </div>
+          </button>
+
+          <button type="button" data-income-source="Bekal" aria-pressed="false" class="income-source-btn rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm text-left transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-9 h-9 rounded-full bg-secondary-container dark:bg-dark-secondary-container text-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <span class="income-check material-symbols-outlined text-outline dark:text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+            </div>
+            <div>
+              <p class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Bekal</p>
+              <p class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Uang saku</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tanggal & Catatan -->
+      <section aria-label="Detail tambahan" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Tanggal</span>
+          <input type="date" value="2026-12-24" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-on-surface dark:text-dark-on-surface focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+        </label>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Catatan singkat</span>
+          <input type="text" placeholder="Contoh: Makan siang bersama rekan kerja" aria-describedby="note-hint" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+          <span id="note-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Opsional, membantu identifikasi saat ekspor laporan.</span>
+        </label>
+      </section>
+
+      <!-- Submit CTA -->
+      <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: button-primary -->
+        <button id="submit-tx-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container dark:hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg">Simpan Transaksi</span>
+        </button>
+
+        <div id="tx-toast" hidden role="status" class="rounded-md bg-success-container dark:bg-dark-success-container text-on-success-container dark:text-dark-on-success-container px-gutter-lg py-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="tx-toast-text" class="font-label text-label-md">Transaksi berhasil dicatat.</span>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabExpense = document.getElementById('tab-expense');
+      const tabIncome = document.getElementById('tab-income');
+      const expSection = document.getElementById('expense-categories-section');
+      const incSection = document.getElementById('income-source-section');
+      const amountInput = document.getElementById('amount-input');
+      const toggleAddCat = document.getElementById('toggle-add-cat');
+      const addCatBox = document.getElementById('add-cat-box');
+      const saveNewCat = document.getElementById('save-new-cat');
+      const newCatInput = document.getElementById('new-cat-input');
+      const chipsWrap = document.getElementById('category-chips');
+      const submitBtn = document.getElementById('submit-tx-btn');
+      const toast = document.getElementById('tx-toast');
+      const toastText = document.getElementById('tx-toast-text');
+
+      let activeMode = 'expense';
+
+      function setMode(mode) {
+        activeMode = mode;
+        const isExpense = mode === 'expense';
+        expSection.hidden = !isExpense;
+        incSection.hidden = isExpense;
+        tabExpense.setAttribute('aria-selected', isExpense ? 'true' : 'false');
+        tabIncome.setAttribute('aria-selected', isExpense ? 'false' : 'true');
+        tabExpense.className = isExpense
+          ? 'rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change'
+          : 'rounded-full bg-transparent text-on-surface-variant py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface';
+        tabIncome.className = !isExpense
+          ? 'rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change'
+          : 'rounded-full bg-transparent text-on-surface-variant py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      }
+
+      tabExpense.addEventListener('click', function () { setMode('expense'); });
+      tabIncome.addEventListener('click', function () { setMode('income'); });
+
+      document.querySelectorAll('.quick-amount').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          amountInput.value = btn.getAttribute('data-quick-amount');
+        });
+      });
+
+      function bindChipClick(chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.cat-chip').forEach(function (c) {
+            c.className = 'cat-chip flex flex-col items-center justify-center gap-gutter-xs rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-sm py-gutter-md font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low';
+          });
+          chip.className = 'cat-chip flex flex-col items-center justify-center gap-gutter-xs rounded-lg bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary p-gutter-sm py-gutter-md font-label text-label-sm transition-colors duration-state-change ease-state-change';
+        });
+      }
+
+      document.querySelectorAll('.cat-chip').forEach(bindChipClick);
+
+      toggleAddCat.addEventListener('click', function () {
+        addCatBox.hidden = !addCatBox.hidden;
+        if (!addCatBox.hidden) newCatInput.focus();
+      });
+
+      saveNewCat.addEventListener('click', function () {
+        const name = newCatInput.value.trim();
+        if (!name) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-cat', name);
+        btn.className = 'cat-chip flex flex-col items-center justify-center gap-gutter-xs rounded-lg bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary p-gutter-sm py-gutter-md font-label text-label-sm transition-colors duration-state-change ease-state-change';
+        btn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">label</span><span>' + name + '</span>';
+        chipsWrap.insertBefore(btn, toggleAddCat);
+        bindChipClick(btn);
+        btn.click();
+        newCatInput.value = '';
+        addCatBox.hidden = true;
+        try {
+          const saved = JSON.parse(localStorage.getItem('sakurapi_custom_categories') || '[]');
+          saved.push(name);
+          localStorage.setItem('sakurapi_custom_categories', JSON.stringify(saved));
+        } catch (e) {}
+      });
+
+      document.querySelectorAll('.income-source-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.income-source-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'income-source-btn rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm text-left transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low';
+            const icon = b.querySelector('.income-check');
+            icon.textContent = 'radio_button_unchecked';
+            icon.className = 'income-check material-symbols-outlined text-outline dark:text-dark-outline';
+            icon.style.fontVariationSettings = '';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'income-source-btn rounded-lg bg-primary-soft dark:bg-dark-primary-soft border border-primary dark:border-dark-primary p-gutter-md flex flex-col justify-between gap-gutter-sm text-left transition-colors duration-state-change ease-state-change';
+          const icon = btn.querySelector('.income-check');
+          icon.textContent = 'check_circle';
+          icon.className = 'income-check material-symbols-outlined text-primary dark:text-dark-primary';
+          icon.style.fontVariationSettings = "'FILL' 1";
+        });
+      });
+
+      submitBtn.addEventListener('click', function () {
+        toastText.textContent = (activeMode === 'income' ? 'Pemasukan' : 'Pengeluaran') + ' Rp ' + (amountInput.value || '0') + ' tersimpan.';
+        toast.hidden = false;
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const THEME_KEY = 'sakurapi_theme';
+      const html = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-toggle-icon');
+
+      function syncThemeUI() {
+        const isDark = html.classList.contains('dark');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (btn) btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
+
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          html.classList.add('dark');
+        }
+      } catch (e) {}
+      syncThemeUI();
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isDark = html.classList.toggle('dark');
+          try {
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeUI();
+        });
+      }
+    })();
+  </script>
+
+</body></html>

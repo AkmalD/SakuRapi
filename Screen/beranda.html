@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — SakuRapi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B52',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3B775E',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EBF2EE',
+        'on-primary-soft': '#214D3B',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'tertiary': '#793339',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#591B21',
+        'success': '#2F6B52',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF2EE',
+        'on-success-container': '#214D3B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7FAF5',
+        'on-background': '#181D19',
+        'surface': '#F7FAF5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5EF',
+        'surface-container': '#EBEFE9',
+        'surface-container-high': '#E6E9E4',
+        'on-surface': '#181D19',
+        'on-surface-variant': '#3F4942',
+        'outline': '#6F7A72',
+        'outline-variant': '#DBE5DC',
+        'dark-primary': '#84B59A',
+        'dark-on-primary': '#0B2418',
+        'dark-primary-container': '#1C3D2D',
+        'dark-on-primary-container': '#DDE8E0',
+        'dark-primary-soft': '#1A2B22',
+        'dark-on-primary-soft': '#9CC4AE',
+        'dark-secondary': '#FFB77C',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#4A2B12',
+        'dark-on-secondary-container': '#FFDCC2',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#591B21',
+        'dark-tertiary-container': '#4D2227',
+        'dark-on-tertiary-container': '#FFD9DB',
+        'dark-success': '#84B59A',
+        'dark-on-success': '#0B2418',
+        'dark-success-container': '#1A2B22',
+        'dark-on-success-container': '#9CC4AE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1919',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111613',
+        'dark-on-background': '#E3E8E3',
+        'dark-surface': '#111613',
+        'dark-surface-container-lowest': '#181E1A',
+        'dark-surface-container-low': '#1F2621',
+        'dark-surface-container': '#262E28',
+        'dark-surface-container-high': '#2F3831',
+        'dark-on-surface': '#E3E8E3',
+        'dark-on-surface-variant': '#B9C4BB',
+        'dark-outline': '#848F86',
+        'dark-outline-variant': '#2E3730',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- App Shell Container -->
+  <div class="w-full max-w-md mx-auto min-h-[884px] flex flex-col relative bg-surface dark:bg-dark-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">savings</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-md text-on-surface dark:text-dark-on-surface">SakuRapi</h1>
+          <p class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Desember 2026</p>
+        </div>
+      </div>
+
+      <button id="theme-toggle-btn" type="button" aria-label="Ubah mode gelap atau terang" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low shrink-0">
+        <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-28 flex flex-col gap-section">
+
+      <!-- Hero Card: Batas Pengeluaran & Sisa Saldo Bulanan -->
+      <section aria-label="Ringkasan batas pengeluaran bulanan" class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: card-elevated -->
+        <article id="hero-balance-card" role="button" tabindex="0" aria-label="Ubah batas pengeluaran bulanan" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container p-gutter-lg flex flex-col gap-gutter-md cursor-pointer transition-opacity duration-state-change ease-state-change hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-dark-primary focus:ring-offset-2">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="label-md" class="font-label text-label-md opacity-90">Sisa saldo dapat digunakan</p>
+              <h2 id="remaining-balance-text" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">Rp 3.150.000</h2>
+            </div>
+            <span id="budget-pct-badge" class="inline-flex items-center rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-primary dark:text-dark-primary px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums shrink-0">
+              58% terpakai
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container-lowest/25 dark:bg-dark-surface-container-lowest/25 overflow-hidden">
+              <div id="budget-progress-bar" class="h-full rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest w-[58%]"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm opacity-90 tabular-nums">
+                Terpakai <span class="font-mono">Rp 4.350.000</span>
+              </p>
+              <p class="inline-flex items-center gap-gutter-xs font-label text-label-sm opacity-90 tabular-nums">
+                <span id="budget-limit-text" data-design-text-token="label-sm">Batas <span class="font-mono">Rp 7.500.000</span></span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">edit</span>
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Pemasukan & Pengeluaran Summary -->
+      <section aria-label="Ringkasan pemasukan dan pengeluaran" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Pemasukan</span>
+            <span class="w-7 h-7 rounded-full bg-success-container dark:bg-dark-success-container text-on-success-container dark:text-dark-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">south_west</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-success dark:text-dark-success tabular-nums">Rp 12.500.000</p>
+            
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Pengeluaran</span>
+            <span class="w-7 h-7 rounded-full bg-error-container dark:bg-dark-error-container text-on-error-container dark:text-dark-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-error dark:text-dark-error tabular-nums">Rp 4.350.000</p>
+            
+          </div>
+        </article>
+      </section>
+
+      <!-- Kategori Utama -->
+      <section aria-label="Pengeluaran per kategori" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface dark:text-dark-on-surface">Kategori bulan ini</h2>
+          <a href="../laporan/LaporanKeuangan.html" class="font-label text-label-md text-primary dark:text-dark-primary hover:underline">Lihat laporan</a>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-secondary dark:text-dark-secondary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">restaurant</span>
+              <span class="font-label text-label-sm text-on-surface dark:text-dark-on-surface">F&amp;B</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface dark:text-dark-on-surface tabular-nums">Rp 1.850.000</p>
+          </div>
+          <div class="rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+              <span class="font-label text-label-sm text-on-surface dark:text-dark-on-surface">Shopping</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface dark:text-dark-on-surface tabular-nums">Rp 1.620.000</p>
+          </div>
+          <div class="rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-tertiary dark:text-dark-tertiary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">favorite</span>
+              <span class="font-label text-label-sm text-on-surface dark:text-dark-on-surface">Healthy</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface dark:text-dark-on-surface tabular-nums">Rp 880.000</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transaksi Terbaru -->
+      <section aria-label="Transaksi terbaru" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface dark:text-dark-on-surface">Transaksi terbaru</h2>
+          <a href="../laporan/LaporanKeuangan.html" class="font-label text-label-md text-primary dark:text-dark-primary hover:underline">Semua</a>
+        </div>
+
+        <!-- Group: Hari ini -->
+        <div class="flex flex-col gap-gutter-sm">
+          <p class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Hari ini, 24 Des 2026</p>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="../catat-transaksi/CatatTransaksi.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-secondary-container dark:bg-dark-secondary-container text-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+              </div>
+              <div class="min-w-0">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Kopi Kenangan</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">F&amp;B • 09:15</p>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-error dark:text-dark-error tabular-nums shrink-0">-Rp 42.000</span>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="../catat-transaksi/CatatTransaksi.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-secondary-container dark:bg-dark-secondary-container text-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+              </div>
+              <div class="min-w-0">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-dark-on-surface">Makan Siang Soto</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">F&amp;B • 12:30</p>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-error dark:text-dark-error tabular-nums shrink-0">-Rp 55.000</span>
+          </a>
+        </div>
+
+        <!-- Group: Kemarin -->
+        
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm z-30">
+      <div class="grid grid-cols-3 items-center gap-gutter-sm">
+        <a href="Beranda.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm">Beranda</span>
+        </a>
+
+        <a href="../catat-transaksi/CatatTransaksi.html" class="flex items-center justify-center gap-gutter-xs rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container dark:hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span>Catat</span>
+        </a>
+
+        <a href="../laporan/LaporanKeuangan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm">Laporan</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Centered Modal: Ubah Batas Pengeluaran -->
+  <div id="budget-modal" role="dialog" aria-modal="true" aria-labelledby="budget-modal-title" class="fixed inset-0 z-40 bg-on-surface/40 dark:bg-dark-on-surface/40 flex items-center justify-center p-page-margin" hidden>
+    <div id="budget-modal-sheet" class="w-full max-w-sm rounded-xl bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="budget-modal-title" class="font-headline text-title-md text-on-surface dark:text-dark-on-surface">Ubah batas pengeluaran</h2>
+        <button id="close-budget-modal" type="button" aria-label="Tutup" class="w-9 h-9 rounded-full bg-surface-container-low dark:bg-dark-surface-container-low text-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container hover:text-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="budget-form" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="budget-input" class="font-label text-label-md text-on-surface dark:text-dark-on-surface">Batas pengeluaran bulan ini</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-gutter-md font-mono text-mono-md text-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">Rp</span>
+            <input id="budget-input" type="number" value="7500000" min="0" step="100000" inputmode="numeric" class="w-full rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant pl-10 pr-gutter-md py-gutter-md font-mono text-mono-lg text-on-surface dark:text-dark-on-surface tabular-nums focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+          </div>
+          <p class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Sisa saldo dan persentase pemakaian di beranda akan langsung menyesuaikan.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button id="cancel-budget-btn" type="button" class="rounded-full bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant text-on-surface dark:text-dark-on-surface px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container">
+            Batal
+          </button>
+          <button id="save-budget-btn" type="submit" class="rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container dark:hover:opacity-90">
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const spent = 4350000;
+      const STORAGE_KEY = 'sakurapi_monthly_budget';
+      let currentLimit = 7500000;
+
+      const heroCard = document.getElementById('hero-balance-card');
+      const modal = document.getElementById('budget-modal');
+      const closeBtn = document.getElementById('close-budget-modal');
+      const cancelBtn = document.getElementById('cancel-budget-btn');
+      const budgetForm = document.getElementById('budget-form');
+      const input = document.getElementById('budget-input');
+      const remainingText = document.getElementById('remaining-balance-text');
+      const limitText = document.getElementById('budget-limit-text');
+      const pctBadge = document.getElementById('budget-pct-badge');
+      const progressBar = document.getElementById('budget-progress-bar');
+
+      function formatRp(num) {
+        return 'Rp ' + Math.max(0, num).toLocaleString('id-ID');
+      }
+
+      function applyBudget(limit) {
+        const safeLimit = Math.max(0, parseInt(limit, 10) || 0);
+        currentLimit = safeLimit;
+        const remaining = safeLimit - spent;
+        const pct = safeLimit > 0 ? Math.min(100, Math.round((spent / safeLimit) * 100)) : 100;
+        remainingText.textContent = formatRp(remaining);
+        limitText.innerHTML = 'Batas <span class="font-mono">' + formatRp(safeLimit) + '</span>';
+        pctBadge.textContent = pct + '% terpakai';
+        progressBar.style.width = pct + '%';
+        input.value = safeLimit;
+        try {
+          localStorage.setItem(STORAGE_KEY, String(safeLimit));
+        } catch (e) {}
+      }
+
+      function openModal() {
+        input.value = currentLimit;
+        modal.removeAttribute('hidden');
+        setTimeout(function () {
+          input.focus();
+          input.select();
+        }, 20);
+      }
+
+      function closeModal() {
+        modal.setAttribute('hidden', '');
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved !== null) {
+          applyBudget(saved);
+        }
+      } catch (e) {}
+
+      heroCard.addEventListener('click', openModal);
+      heroCard.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      budgetForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyBudget(input.value);
+        closeModal();
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const THEME_KEY = 'sakurapi_theme';
+      const html = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-toggle-icon');
+
+      function syncThemeUI() {
+        const isDark = html.classList.contains('dark');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (btn) btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
+
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          html.classList.add('dark');
+        }
+      } catch (e) {}
+      syncThemeUI();
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isDark = html.classList.toggle('dark');
+          try {
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeUI();
+        });
+      }
+    })();
+  </script>
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
