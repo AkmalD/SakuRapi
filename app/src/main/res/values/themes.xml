@@ -8,4 +8,11 @@
         <item name="windowSplashScreenIconBackgroundColor">#2F6B52</item>
         <item name="postSplashScreenTheme">@style/Theme.SakuRapi</item>
     </style>
+
+    <style name="Theme.SakuRapi.TransparentDialog" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
 </resources>

@@ -16,6 +16,7 @@ import com.sakurapi.app.domain.repository.BudgetRepository
 import com.sakurapi.app.domain.repository.CategoryRepository
 import com.sakurapi.app.domain.repository.TransactionRepository
 import com.sakurapi.app.util.DateFormatter
+import com.sakurapi.app.widget.WidgetRefresher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -64,7 +65,10 @@ class CategoryRepositoryImpl @Inject constructor(
 @Singleton
 class TransactionRepositoryImpl @Inject constructor(
     private val transactionDao: TransactionDao,
+    private val widgetRefresher: WidgetRefresher,
 ) : TransactionRepository {
+
+    constructor(transactionDao: TransactionDao) : this(transactionDao, WidgetRefresher.NoOp)
 
     override suspend fun insertTransaction(
         type: TransactionType,
@@ -75,7 +79,7 @@ class TransactionRepositoryImpl @Inject constructor(
         time: LocalTime,
     ): Long {
         val now = System.currentTimeMillis()
-        return transactionDao.insert(
+        val id = transactionDao.insert(
             TransactionEntity(
                 type = type.name,
                 amount = amount,
@@ -87,6 +91,8 @@ class TransactionRepositoryImpl @Inject constructor(
                 updatedAt = now,
             )
         )
+        widgetRefresher.refresh()
+        return id
     }
 
     override suspend fun updateTransaction(
@@ -112,10 +118,12 @@ class TransactionRepositoryImpl @Inject constructor(
                 updatedAt = System.currentTimeMillis(),
             )
         )
+        widgetRefresher.refresh()
     }
 
     override suspend fun deleteTransaction(id: Long) {
         transactionDao.deleteById(id)
+        widgetRefresher.refresh()
     }
 
     override suspend fun getTransactionById(id: Long): Transaction? =
@@ -166,7 +174,10 @@ class TransactionRepositoryImpl @Inject constructor(
 @Singleton
 class BudgetRepositoryImpl @Inject constructor(
     private val monthlyBudgetDao: MonthlyBudgetDao,
+    private val widgetRefresher: WidgetRefresher,
 ) : BudgetRepository {
+
+    constructor(monthlyBudgetDao: MonthlyBudgetDao) : this(monthlyBudgetDao, WidgetRefresher.NoOp)
 
     override fun observeEffectiveBudget(yearMonth: YearMonth): Flow<MonthlyBudget?> =
         monthlyBudgetDao.observeEffectiveBudget(DateFormatter.toYearMonthKey(yearMonth))
@@ -180,5 +191,6 @@ class BudgetRepositoryImpl @Inject constructor(
                 updatedAt = System.currentTimeMillis(),
             )
         )
+        widgetRefresher.refresh()
     }
 }

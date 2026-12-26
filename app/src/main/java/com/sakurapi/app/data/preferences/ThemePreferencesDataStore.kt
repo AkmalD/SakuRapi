@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
+import com.sakurapi.app.widget.SakuRapiWidgetTrigger
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -32,6 +33,7 @@ class ThemePreferencesDataStore @Inject constructor(
         context.sakuRapiDataStore.edit { prefs ->
             prefs[Keys.IS_DARK_MODE] = enabled
         }
+        SakuRapiWidgetTrigger.requestRefresh(context)
     }
 
     suspend fun toggleDarkMode() {
@@ -39,5 +41,6 @@ class ThemePreferencesDataStore @Inject constructor(
             val current = prefs[Keys.IS_DARK_MODE] ?: false
             prefs[Keys.IS_DARK_MODE] = !current
         }
+        SakuRapiWidgetTrigger.requestRefresh(context)
     }
 }
