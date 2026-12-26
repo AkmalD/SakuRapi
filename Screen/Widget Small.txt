@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Widget Catat Pengeluaran — SakuRapi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2F6B52',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3B775E',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EBF2EE',
+        'on-primary-soft': '#214D3B',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'tertiary': '#793339',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDEC',
+        'on-tertiary-container': '#591B21',
+        'success': '#2F6B52',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF2EE',
+        'on-success-container': '#214D3B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7FAF5',
+        'on-background': '#181D19',
+        'surface': '#F7FAF5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5EF',
+        'surface-container': '#EBEFE9',
+        'surface-container-high': '#E6E9E4',
+        'on-surface': '#181D19',
+        'on-surface-variant': '#3F4942',
+        'outline': '#6F7A72',
+        'outline-variant': '#DBE5DC',
+        'dark-primary': '#84B59A',
+        'dark-on-primary': '#0B2418',
+        'dark-primary-container': '#1C3D2D',
+        'dark-on-primary-container': '#DDE8E0',
+        'dark-primary-soft': '#1A2B22',
+        'dark-on-primary-soft': '#9CC4AE',
+        'dark-secondary': '#FFB77C',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#4A2B12',
+        'dark-on-secondary-container': '#FFDCC2',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#591B21',
+        'dark-tertiary-container': '#4D2227',
+        'dark-on-tertiary-container': '#FFD9DB',
+        'dark-success': '#84B59A',
+        'dark-on-success': '#0B2418',
+        'dark-success-container': '#1A2B22',
+        'dark-on-success-container': '#9CC4AE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1919',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111613',
+        'dark-on-background': '#E3E8E3',
+        'dark-surface': '#111613',
+        'dark-surface-container-lowest': '#181E1A',
+        'dark-surface-container-low': '#1F2621',
+        'dark-surface-container': '#262E28',
+        'dark-surface-container-high': '#2F3831',
+        'dark-on-surface': '#E3E8E3',
+        'dark-on-surface-variant': '#B9C4BB',
+        'dark-outline': '#848F86',
+        'dark-outline-variant': '#2E3730',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="m-0 p-0 bg-transparent font-body text-on-surface dark:text-dark-on-surface">
+
+  <!-- Homescreen Widget: Catat Pengeluaran Cepat -->
+  <form id="widget-form" class="w-full rounded-xl bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+
+    <!-- 1. Pilih Kategori (teks saja, ringkas) -->
+    <div role="radiogroup" aria-label="Pilih kategori pengeluaran" class="grid grid-cols-3 gap-gutter-xs">
+      <button type="button" data-category="F&amp;B" aria-checked="true" role="radio" class="widget-cat-btn rounded-md bg-primary-soft dark:bg-dark-primary-soft border border-primary dark:border-dark-primary text-on-primary-soft dark:text-dark-on-primary-soft py-gutter-xs px-gutter-xs flex items-center justify-center transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">F&amp;B</span>
+      </button>
+
+      <button type="button" data-category="Shopping" aria-checked="false" role="radio" class="widget-cat-btn rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant text-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs px-gutter-xs flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Shopping</span>
+      </button>
+
+      <button type="button" data-category="Healthy" aria-checked="false" role="radio" class="widget-cat-btn rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant text-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs px-gutter-xs flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-container dark:hover:bg-dark-surface-container">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Healthy</span>
+      </button>
+    </div>
+
+    <!-- 2. Catat Keterangan -->
+    <div>
+      <input id="widget-note" type="text" placeholder="Keterangan (mis. Kopi)" aria-label="Keterangan pengeluaran" class="w-full rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+    </div>
+
+    <!-- 3. Catat Nominal & 4. Simpan -->
+    <div class="flex items-center gap-gutter-xs">
+      <div class="relative flex-1 min-w-0 flex items-center">
+        <span class="absolute left-gutter-sm font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" aria-hidden="true">Rp</span>
+        <input id="widget-amount" type="number" min="0" step="1000" inputmode="numeric" placeholder="0" aria-label="Nominal pengeluaran" class="w-full rounded-md bg-surface-container-low dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant pl-8 pr-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums focus:border-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-primary dark:focus:ring-dark-primary">
+      </div>
+      <button id="widget-save-btn" type="submit" class="rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-md shrink-0 inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container dark:hover:opacity-90">
+        <span id="widget-save-icon" hidden class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+        <span id="widget-save-label" data-design-text-token="label-md">Simpan</span>
+      </button>
+    </div>
+
+  </form>
+
+  <script>
+    (function () {
+      const catBtns = document.querySelectorAll('.widget-cat-btn');
+      const form = document.getElementById('widget-form');
+      const noteInput = document.getElementById('widget-note');
+      const amountInput = document.getElementById('widget-amount');
+      const saveBtn = document.getElementById('widget-save-btn');
+      const saveIcon = document.getElementById('widget-save-icon');
+      const saveLabel = document.getElementById('widget-save-label');
+      let selectedCategory = 'F&B';
+      let resetTimer = null;
+
+      const activeClass = 'widget-cat-btn rounded-md bg-primary-soft border border-primary text-on-primary-soft py-gutter-xs px-gutter-xs flex items-center justify-center transition-colors duration-state-change ease-state-change';
+      const inactiveClass = 'widget-cat-btn rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant py-gutter-xs px-gutter-xs flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-container';
+
+      catBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedCategory = btn.getAttribute('data-category');
+          catBtns.forEach(function (b) {
+            const isSelected = b === btn;
+            b.className = isSelected ? activeClass : inactiveClass;
+            b.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          });
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = parseInt(amountInput.value, 10);
+        if (!val || val <= 0) {
+          amountInput.focus();
+          return;
+        }
+
+        if (resetTimer) clearTimeout(resetTimer);
+        saveBtn.classList.remove('bg-primary', 'hover:bg-primary-container');
+        saveBtn.classList.add('bg-success');
+        saveIcon.removeAttribute('hidden');
+        saveLabel.textContent = 'Tersimpan';
+        amountInput.value = '';
+        noteInput.value = '';
+
+        resetTimer = setTimeout(function () {
+          saveBtn.classList.remove('bg-success');
+          saveBtn.classList.add('bg-primary', 'hover:bg-primary-container');
+          saveIcon.setAttribute('hidden', '');
+          saveLabel.textContent = 'Simpan';
+        }, 1400);
+      });
+    })();
+  </script>
+
+
+
+</body></html>
