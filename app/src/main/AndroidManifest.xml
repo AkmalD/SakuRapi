@@ -4,13 +4,15 @@
     <application
         android:name=".SakuRapiApplication"
         android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SakuRapi">
+        android:theme="@style/Theme.SakuRapi.Splash">
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.SakuRapi">
+            android:theme="@style/Theme.SakuRapi.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

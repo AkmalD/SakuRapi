@@ -342,7 +342,10 @@ private fun BudgetHeroCard(
                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
+
+                    Spacer(modifier = Modifier.size(spacing.gutterSm))
 
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(spacing.gutterXs),
