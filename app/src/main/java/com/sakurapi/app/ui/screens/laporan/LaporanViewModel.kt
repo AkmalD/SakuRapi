@@ -1,5 +1,6 @@
 package com.sakurapi.app.ui.screens.laporan
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sakurapi.app.domain.model.CategoryTotal
@@ -7,16 +8,23 @@ import com.sakurapi.app.domain.model.Transaction
 import com.sakurapi.app.domain.usecase.GetReportDataUseCase
 import com.sakurapi.app.domain.usecase.PeriodFilter
 import com.sakurapi.app.domain.usecase.ResolvedPeriod
+import com.sakurapi.app.export.ExportFileManager
+import com.sakurapi.app.export.ExportFormat
+import com.sakurapi.app.export.ExportReportPayload
 import com.sakurapi.app.util.DateFormatter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
 import javax.inject.Inject
@@ -87,13 +95,26 @@ private data class LaporanControlState(
     }
 }
 
+sealed interface LaporanEvent {
+    data class LaunchCreateDocument(
+        val format: ExportFormat,
+        val suggestedFileName: String,
+    ) : LaporanEvent
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class LaporanViewModel @Inject constructor(
     private val getReportDataUseCase: GetReportDataUseCase,
+    private val exportFileManager: ExportFileManager,
 ) : ViewModel() {
 
     private val controlState = MutableStateFlow(LaporanControlState())
+    private val _events = MutableSharedFlow<LaporanEvent>()
+    val events: SharedFlow<LaporanEvent> = _events.asSharedFlow()
+
+    private var pendingExportFormat: ExportFormat? = null
+    private var pendingExportPayload: ExportReportPayload? = null
 
     private val reportDataFlow = controlState
         .flatMapLatest { ctrl ->
@@ -190,8 +211,9 @@ class LaporanViewModel @Inject constructor(
         }
     }
 
-    fun onExportPlaceholder(format: String) {
+    fun requestExport(format: ExportFormat) {
         val current = uiState.value
+        if (current.isExporting) return
         if (current.transactions.isEmpty()) {
             controlState.update {
                 it.copy(
@@ -201,11 +223,63 @@ class LaporanViewModel @Inject constructor(
             }
             return
         }
+
+        val payload = ExportReportPayload(
+            periodSubtitle = current.periodSubtitle,
+            fileSlug = current.resolvedPeriod.fileSlug,
+            totalIncome = current.totalIncome,
+            totalExpense = current.totalExpense,
+            netBalance = current.netBalance,
+            categoryTotals = current.categoryTotals,
+            transactions = current.transactions,
+        )
+        pendingExportFormat = format
+        pendingExportPayload = payload
+
+        viewModelScope.launch {
+            _events.emit(
+                LaporanEvent.LaunchCreateDocument(
+                    format = format,
+                    suggestedFileName = payload.suggestedFileName(format),
+                )
+            )
+        }
+    }
+
+    fun onDocumentDestinationSelected(uri: Uri?) {
+        val format = pendingExportFormat
+        val payload = pendingExportPayload
+        pendingExportFormat = null
+        pendingExportPayload = null
+
+        if (uri == null || format == null || payload == null) return
+
         controlState.update {
             it.copy(
-                exportBannerMessage = "Laporan (${current.periodSubtitle}) siap diekspor ke $format.",
-                isExportBannerError = false,
+                isExporting = true,
+                exportBannerMessage = null,
             )
+        }
+
+        viewModelScope.launch {
+            val result = exportFileManager.exportToUri(uri, format, payload)
+            if (result.isSuccess) {
+                controlState.update {
+                    it.copy(
+                        isExporting = false,
+                        exportBannerMessage = "Laporan (${payload.periodSubtitle}) berhasil diekspor ke ${format.displayName}.",
+                        isExportBannerError = false,
+                    )
+                }
+            } else {
+                controlState.update {
+                    it.copy(
+                        isExporting = false,
+                        exportBannerMessage = "Gagal mengekspor ${format.displayName}: ${result.exceptionOrNull()?.message ?: "Terjadi kesalahan."}",
+                        isExportBannerError = true,
+                    )
+                }
+            }
         }
     }
 }

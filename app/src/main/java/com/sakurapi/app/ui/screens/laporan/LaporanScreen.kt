@@ -1,5 +1,7 @@
 package com.sakurapi.app.ui.screens.laporan
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -21,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -48,6 +52,7 @@ import com.sakurapi.app.R
 import com.sakurapi.app.domain.model.CategoryTotal
 import com.sakurapi.app.domain.model.Transaction
 import com.sakurapi.app.domain.model.TransactionType
+import com.sakurapi.app.export.ExportFormat
 import com.sakurapi.app.ui.components.BottomNavTab
 import com.sakurapi.app.ui.components.EmptyStateCard
 import com.sakurapi.app.ui.components.SakuRapiBottomBar
@@ -73,6 +78,28 @@ fun LaporanRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val createPdfLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument(ExportFormat.PDF.mimeType),
+        onResult = viewModel::onDocumentDestinationSelected,
+    )
+    val createXlsxLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument(ExportFormat.XLSX.mimeType),
+        onResult = viewModel::onDocumentDestinationSelected,
+    )
+
+    LaunchedEffect(Unit) {
+        viewModel.events.collect { event ->
+            when (event) {
+                is LaporanEvent.LaunchCreateDocument -> {
+                    when (event.format) {
+                        ExportFormat.PDF -> createPdfLauncher.launch(event.suggestedFileName)
+                        ExportFormat.XLSX -> createXlsxLauncher.launch(event.suggestedFileName)
+                    }
+                }
+            }
+        }
+    }
+
     LaporanScreen(
         uiState = uiState,
         isDarkMode = isDarkMode,
@@ -85,8 +112,8 @@ fun LaporanRoute(
         onOpenDatePicker = viewModel::openDatePicker,
         onCloseDatePicker = viewModel::closeDatePicker,
         onDatePicked = viewModel::onDatePicked,
-        onExportPdfClick = { viewModel.onExportPlaceholder("PDF") },
-        onExportXlsxClick = { viewModel.onExportPlaceholder("XLSX") },
+        onExportPdfClick = { viewModel.requestExport(ExportFormat.PDF) },
+        onExportXlsxClick = { viewModel.requestExport(ExportFormat.XLSX) },
     )
 }
 
@@ -214,11 +241,19 @@ fun LaporanScreen(
                             contentColor = MaterialTheme.colorScheme.onPrimary,
                         ),
                     ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_picture_as_pdf),
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
+                        if (uiState.isExporting) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.onPrimary,
+                            )
+                        } else {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_picture_as_pdf),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                         Spacer(modifier = Modifier.size(spacing.gutterSm))
                         Text(
                             text = "Ekspor PDF",
