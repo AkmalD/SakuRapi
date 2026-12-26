@@ -26,6 +26,7 @@ import com.sakurapi.app.ui.components.EmptyStateCard
 import com.sakurapi.app.ui.components.SakuRapiBottomBar
 import com.sakurapi.app.ui.components.SakuRapiTopBar
 import com.sakurapi.app.ui.screens.beranda.BerandaRoute
+import com.sakurapi.app.ui.screens.transaksi.CatatTransaksiRoute
 import com.sakurapi.app.ui.theme.SakuRapiMotion
 import com.sakurapi.app.ui.theme.SakuRapiThemeTokens
 import com.sakurapi.app.util.DateFormatter
@@ -98,35 +99,12 @@ fun SakuRapiNavHost(
                     defaultValue = Screen.CatatTransaksi.NO_TX_ID
                 }
             ),
-        ) { backStackEntry ->
-            val txId = backStackEntry.arguments?.getLong(Screen.CatatTransaksi.ARG_TX_ID)
-                ?.takeIf { it > 0L }
-
-            Scaffold(
-                containerColor = MaterialTheme.colorScheme.surface,
-                topBar = {
-                    ContextualTopBar(
-                        title = if (txId != null) "Edit Transaksi" else "Catat Transaksi",
-                        isDarkMode = isDarkMode,
-                        onBackClick = { navController.popBackStack() },
-                        onToggleTheme = onToggleTheme,
-                    )
-                },
-            ) { innerPadding ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                        .padding(SakuRapiThemeTokens.spacing.pageMargin),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    EmptyStateCard(
-                        title = if (txId != null) "Edit Transaksi #$txId" else "Catat Transaksi",
-                        subtitle = "Form pencatatan transaksi akan dibangun pada Fase 6.",
-                        iconRes = R.drawable.ic_add,
-                    )
-                }
-            }
+        ) {
+            CatatTransaksiRoute(
+                isDarkMode = isDarkMode,
+                onToggleTheme = onToggleTheme,
+                onNavigateBack = { navController.popBackStack() },
+            )
         }
 
         composable(route = Screen.Laporan.route) {
