@@ -4,13 +4,7 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -19,18 +13,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.sakurapi.app.R
 import com.sakurapi.app.ui.components.BottomNavTab
-import com.sakurapi.app.ui.components.ContextualTopBar
-import com.sakurapi.app.ui.components.EmptyStateCard
-import com.sakurapi.app.ui.components.SakuRapiBottomBar
-import com.sakurapi.app.ui.components.SakuRapiTopBar
 import com.sakurapi.app.ui.screens.beranda.BerandaRoute
+import com.sakurapi.app.ui.screens.laporan.LaporanRoute
 import com.sakurapi.app.ui.screens.transaksi.CatatTransaksiRoute
 import com.sakurapi.app.ui.theme.SakuRapiMotion
-import com.sakurapi.app.ui.theme.SakuRapiThemeTokens
-import com.sakurapi.app.util.DateFormatter
-import java.time.YearMonth
 
 private val SurfaceEnterEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 private val SurfaceExitEasing = CubicBezierEasing(0.3f, 0f, 1f, 1f)
@@ -108,41 +95,14 @@ fun SakuRapiNavHost(
         }
 
         composable(route = Screen.Laporan.route) {
-            Scaffold(
-                containerColor = MaterialTheme.colorScheme.surface,
-                topBar = {
-                    SakuRapiTopBar(
-                        title = "Laporan",
-                        subtitle = "Bulanan • ${DateFormatter.formatShortMonthYear(YearMonth.now())}",
-                        iconRes = R.drawable.ic_bar_chart,
-                        isDarkMode = isDarkMode,
-                        onToggleTheme = onToggleTheme,
-                    )
+            LaporanRoute(
+                isDarkMode = isDarkMode,
+                onToggleTheme = onToggleTheme,
+                onNavigateToTab = navigateToTab,
+                onNavigateToCatat = { txId ->
+                    navController.navigate(Screen.CatatTransaksi.createRoute(txId))
                 },
-                bottomBar = {
-                    SakuRapiBottomBar(
-                        currentTab = BottomNavTab.LAPORAN,
-                        onSelectTab = navigateToTab,
-                        onCatatClick = {
-                            navController.navigate(Screen.CatatTransaksi.createRoute())
-                        },
-                    )
-                },
-            ) { innerPadding ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                        .padding(SakuRapiThemeTokens.spacing.pageMargin),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    EmptyStateCard(
-                        title = "Laporan & Ekspor",
-                        subtitle = "Filter periode, tabel laporan, dan ekspor PDF/XLSX akan dibangun pada Fase 7 & 8.",
-                        iconRes = R.drawable.ic_bar_chart,
-                    )
-                }
-            }
+            )
         }
     }
 }
